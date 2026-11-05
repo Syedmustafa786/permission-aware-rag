@@ -1,0 +1,10 @@
+[
+ {"id":"T-1001","account":"alder-mills","subject":"SSO setup request","created":"2026-03-04","status":"open","tags":["sso"],
+  "body":"Alder Mills IT asked for SAML single sign-on. We promised a working SAML setup by April 30, 2026 and a named engineer for the cutover."},
+ {"id":"T-1002","account":"alder-mills","subject":"Export timeouts","created":"2026-03-06","status":"open","tags":["export"],
+  "body":"The nightly CSV export times out above 2 million rows. Workaround: split exports by plant. A fix is scheduled for release 4.8."},
+ {"id":"T-1003","account":"alder-mills","subject":"Invoice discrepancy","created":"2026-03-20","status":"open","tags":["billing"],
+  "body":"The customer was billed for 120 seats but the contract covers 100 seats. A credit of $2,160 was promised on the next invoice."},
+ {"id":"T-1004","account":"alder-mills","subject":"Suspected leaked API key","created":"2026-03-25","status":"closed","tags":["security"],
+  "body":"The customer reported an API key posted in a public repository. The key was revoked within 20 minutes and a new key was issued."}
+]

@@ -1,0 +1,10 @@
+[
+ {"id":"T-2001","account":"birchfield-labs","subject":"Data retention question","created":"2026-03-09","status":"open","tags":["compliance"],
+  "body":"Birchfield Labs asked to keep audit logs for 7 years. We promised custom 7 year retention at no extra cost on the Enterprise plan."},
+ {"id":"T-2002","account":"birchfield-labs","subject":"Dashboard latency","created":"2026-03-10","status":"open","tags":["performance"],
+  "body":"Dashboards with more than 50 widgets load slowly. We promised a performance fix in release 4.9, targeted for June 2026."},
+ {"id":"T-2003","account":"birchfield-labs","subject":"Renewal pricing","created":"2026-03-18","status":"open","tags":["billing"],
+  "body":"Birchfield Labs asked for a 15% renewal discount. The account manager will request approval. No commitment was made."},
+ {"id":"T-2004","account":"birchfield-labs","subject":"Onboarding training","created":"2026-03-12","status":"open","tags":["training"],
+  "body":"The customer requested live training. We promised two 90-minute live training sessions in May 2026."}
+]

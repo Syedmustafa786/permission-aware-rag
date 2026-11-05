@@ -1,0 +1,10 @@
+[
+ {"id":"T-3001","account":"cedar-freight","subject":"Uptime complaint","created":"2026-03-15","status":"open","tags":["sla"],
+  "body":"Cedar Freight reported two outages in February totaling 6 hours. We promised a 10% service credit on February fees."},
+ {"id":"T-3002","account":"cedar-freight","subject":"SCIM provisioning","created":"2026-03-18","status":"open","tags":["identity"],
+  "body":"Cedar Freight needs SCIM user provisioning. We promised delivery by July 15, 2026."},
+ {"id":"T-3003","account":"cedar-freight","subject":"Mobile app crash","created":"2026-03-21","status":"closed","tags":["mobile"],
+  "body":"The mobile app crashes on Android 12. The crash is fixed in release 4.8."},
+ {"id":"T-3004","account":"cedar-freight","subject":"Data export request","created":"2026-03-22","status":"open","tags":["export"],
+  "body":"Cedar Freight asked for a full data export before contract end. We promised delivery within 10 business days of a written request."}
+]

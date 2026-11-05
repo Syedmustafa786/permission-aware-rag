@@ -1,0 +1,9 @@
+[
+  {"id": "u_am_alder",  "role": "account_manager", "accounts": ["alder-mills"]},
+  {"id": "u_am_birch",  "role": "account_manager", "accounts": ["birchfield-labs"]},
+  {"id": "u_am_multi",  "role": "account_manager", "accounts": ["alder-mills", "cedar-freight"]},
+  {"id": "u_support",   "role": "support_agent",   "accounts": []},
+  {"id": "u_finance",   "role": "finance",         "accounts": []},
+  {"id": "u_exec",      "role": "exec",            "accounts": []},
+  {"id": "u_contractor","role": "contractor",      "accounts": []}
+]

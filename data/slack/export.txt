@@ -1,0 +1,19 @@
+[2026-03-04 09:10] #acct-alder-mills am_alder: Alder IT wants SAML SSO. I told them April 30.
+[2026-03-04 09:15] #acct-alder-mills eng_lead: April 30 is tight. We need the identity provider metadata from Alder Mills by April 1.
+[2026-03-04 09:20] #acct-alder-mills am_alder: Understood, I will ask their IT lead today.
+[2026-03-11 14:02] #acct-alder-mills am_alder: Alder Mills asked for an executive business review in Q2. Putting it on the calendar.
+
+[2026-03-09 11:00] #acct-birchfield-labs am_birch: Birchfield Labs wants audit log retention for 7 years. Legal says that is fine on Enterprise.
+[2026-03-09 11:05] #acct-birchfield-labs eng_lead: The Birchfield Labs dashboard fix is in release 4.9.
+[2026-04-20 16:30] #acct-birchfield-labs eng_lead: Update: the Birchfield Labs dashboard fix slipped to release 5.0 in July 2026.
+[2026-04-20 16:40] #acct-birchfield-labs am_birch: I will tell the customer this week.
+
+[2026-03-15 10:00] #acct-cedar-freight am_cedar: Cedar Freight is upset about the February outages. I promised a 10% service credit.
+[2026-03-15 10:10] #acct-cedar-freight sup_1: The credit request is filed with billing.
+
+[2026-03-20 18:00] #exec-private exec_1: Project Lantern diligence starts in June. Keep this quiet.
+[2026-03-20 18:05] #exec-private exec_2: Agreed. No mention outside this channel until the board approves.
+
+[2026-04-01 08:00] #general release_bot: Release 4.8 ships on May 6, 2026.
+[2026-04-01 08:01] #general release_bot: Release 4.9 is planned for June 2026.
+this line is an export glitch and has no timestamp
