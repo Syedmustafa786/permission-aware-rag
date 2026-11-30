@@ -1,5 +1,8 @@
 # Permission-Aware RAG
 
+> Built with Claude Code from the project brief in *The Forward Deployed Engineer Playbook* (based on insights by Aishwarya Srinivasan). Fictional data; not deployed.
+
+
 A question-answering system over internal documents where **the model never receives a
 chunk the asker is not allowed to see**. Access is decided *before* retrieval, not
 after generation, because by then the sensitive text has already reached the model.
@@ -21,15 +24,15 @@ make demo
 ### 1. Who is the customer?
 A fictional vendor's **account managers**, who need to answer "what did we promise this
 customer?" without seeing other accounts. Read the one-page [discovery brief](docs/discovery-brief.md),
-including the security constraint that shapes everything, and the open questions I could
-not answer. The scenario is invented; no real customer was interviewed.
+including the security constraint that shapes everything, and the open questions that could
+not be answered. The scenario is invented; no real customer was interviewed.
 
 ### 2. What was broken?
 Promises live across tickets, chat, policies and a commitments register. A general AI
 assistant was blocked by security because it could surface another account's data or
 restricted pricing.
 
-### 3. What did I build, and what did I trade off?
+### 3. What was built, and what was traded off?
 
 ```mermaid
 flowchart LR
@@ -84,7 +87,7 @@ Trade-offs, stated plainly:
 Four sources are ingested (JSON, Markdown with front matter, a chat export, CSV). One chat
 line is deliberately malformed; ingestion counts it and moves on.
 
-### 5. How did I evaluate it, and what failed?
+### 5. How was it evaluated, and what failed?
 `eval.py` scores **retrieval and answers separately** over 81 static cases: 40 should be
 answered and 41 must be refused (including questions with no answer anywhere in the data).
 A generated matrix checks every user against five protected documents, catching both leaks
@@ -102,37 +105,37 @@ GENERATION & OUTCOME METRICS (offline mock generator, not a language model)
 PASS 78/81   unexpected FAIL 0   known gaps still failing 3
 ```
 
-**The three failures, which I kept in the set on purpose:**
+**The three failures, which were kept in the set on purpose:**
 1. **H32, cross-account:** a manager asks about an account they cannot see ("what service
    credit did Cedar Freight get?") and gets the *generic* SLA policy instead of a refusal.
    No leak, but it could mislead them into thinking that is Cedar's credit.
 2. **H45, paraphrase:** "federated login" does not match "SAML SSO". Keyword search cannot
-   bridge that. Real embeddings would help; I did not add any.
+   bridge that. Real embeddings would help; none were added.
 3. **H46, conflicting sources:** a ticket says June, a newer chat message says July. The
    system quotes the older source. Nothing resolves conflicts by date.
 
-**What I found and fixed while building it** (these changed the code, so they are part of
+**What was found and fixed while building it** (these changed the code, so they are part of
 the result, not a footnote):
-- My first stemmer treated "promise" and "promised" as different words, so one refusal
+- The first stemmer treated "promise" and "promised" as different words, so one refusal
   was correct only by accident.
 - A customer's name plus one generic word ("promise", "data") made unrelated chunks look
-  relevant. I stopped counting account names as evidence of relevance, in both the keyword
+  relevant. Account names are no longer counted as evidence of relevance, in both the keyword
   and the similarity score.
-- The mock generator first quoted subject lines instead of the useful sentence; I changed it
+- The mock generator first quoted subject lines instead of the useful sentence; it was changed
   to quote the whole top chunk.
 - The API crashed on the first threaded request (SQLite is thread-bound), and the role-change
   endpoint was open to anyone. Both fixed; the endpoint now needs an admin token.
-- I mutation-tested the gate. Breaking the SQL filter fails 18 tests. Breaking `can_view`
+- The gate was mutation-tested. Breaking the SQL filter fails 18 tests. Breaking `can_view`
   alone initially failed only one, because the SQL layer still held, which is what led to
   the agreement test.
 
-**How far to trust these numbers.** The golden set was written by me, from the same data,
-while I developed and tuned retrieval against it. There is no held-out set, so 97% is
+**How far to trust these numbers.** The golden set was written from the same data,
+while retrieval was developed and tuned against it. There is no held-out set, so 97% is
 optimistic. The generation numbers describe a mock that quotes text; they mostly restate
-whether retrieval worked. I have not run a live model. A live run, a larger independently
+whether retrieval worked. No live model has been run. A live run, a larger independently
 written set, and repeated runs are the real next step.
 
-### 6. What would I change before a true production rollout?
+### 6. What would change before a true production rollout?
 - **Real identity.** `/ask` trusts the `user_id` in the request body. It must come from a
   verified token. This is the biggest gap.
 - **Permission sync.** Access rules are captured at ingest. If a source system changes who
@@ -145,7 +148,7 @@ written set, and repeated runs are the real next step.
 - **Scale.** Scoring is linear in the chunks a user can see. Fine for thousands, not millions.
 - **Tamper-evident audit log**, and tests of the live model path (`AnthropicLLM` exists but is
   untested; no key was available).
-- **Deployment.** I did not deploy this anywhere or write a container image.
+- **Deployment.** It was not deployed anywhere and has no container image.
 
 ## Files
 | Path | Purpose |
