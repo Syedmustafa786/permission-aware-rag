@@ -32,7 +32,7 @@ Security's position, in plain words:
 Single sign-on integration, syncing permissions from the source systems, scale beyond
 thousands of documents, and any customer-facing use.
 
-## Open questions I could not answer without a real customer
-- How fast must a role change take effect? (I assumed: the next query.)
+## Open questions that need a real customer
+- How fast must a role change take effect? (Assumed: the next query.)
 - Who owns the permission mapping when a source system changes its own access rules?
 - Is a refusal that does not explain itself acceptable to AMs, or will they ask for a reason?
